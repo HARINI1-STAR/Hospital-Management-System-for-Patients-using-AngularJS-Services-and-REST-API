@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html ng-app="app">
+
+<head>
+    <title>Hospital Management System</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4e73df;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px 0;
+            width: 30%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2e59d9;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #4e73df;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body ng-controller="ctrl">
+
+    <div class="container">
+
+        <h1>Hospital Management System</h1>
+
+        <h2>Add Patient</h2>
+
+        <input ng-model="p.name" placeholder="Name">
+        <input ng-model="p.age" placeholder="Age">
+        <input ng-model="p.gender" placeholder="Gender">
+
+        <button ng-click="add()">Add Patient</button>
+
+
+        <h2>Patient List</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+            </tr>
+
+            <tr ng-repeat="x in patients">
+                <td>{{x.id}}</td>
+                <td>{{x.name}}</td>
+                <td>{{x.age}}</td>
+                <td>{{x.gender}}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        var app = angular.module("app", []);
+
+        app.controller("ctrl", function ($scope, $http) {
+
+            function load() {
+
+                $http.get("/patients").then(function (res) {
+
+                    $scope.patients = res.data;
+
+                });
+
+            }
+
+            $scope.add = function () {
+
+                $http.post("/patients", $scope.p).then(function () {
+
+                    $scope.p = {};
+                    load();
+
+                });
+
+            };
+
+            load();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
